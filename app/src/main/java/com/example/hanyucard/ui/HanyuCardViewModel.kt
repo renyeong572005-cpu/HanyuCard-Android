@@ -57,6 +57,10 @@ class HanyuCardViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
+    fun onFlipLearn() {
+        awardXp(2)
+    }
+
     fun markMastered(wordId: String): Boolean {
         val wasMastered = wordId in _progress.value.masteredIds
         updateState { state ->
@@ -65,6 +69,7 @@ class HanyuCardViewModel(application: Application) : AndroidViewModel(applicatio
                 xp = if (wasMastered) state.xp else state.xp + 10,
                 streak = streak,
                 lastStudyDate = today,
+                reviewedToday = true,
                 masteredIds = state.masteredIds + wordId
             )
         }
@@ -84,7 +89,8 @@ class HanyuCardViewModel(application: Application) : AndroidViewModel(applicatio
             state.copy(
                 xp = state.xp + amount,
                 streak = streak,
-                lastStudyDate = today
+                lastStudyDate = today,
+                reviewedToday = true
             )
         }
     }

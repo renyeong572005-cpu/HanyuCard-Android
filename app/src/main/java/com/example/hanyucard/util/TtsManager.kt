@@ -10,15 +10,20 @@ class TtsManager(context: Context) : TextToSpeech.OnInitListener {
 
     override fun onInit(status: Int) {
         if (status == TextToSpeech.SUCCESS) {
-            val result = tts?.setLanguage(Locale.CHINESE)
+            val result = tts?.setLanguage(Locale.SIMPLIFIED_CHINESE)
             isReady = result != TextToSpeech.LANG_MISSING_DATA &&
                 result != TextToSpeech.LANG_NOT_SUPPORTED
-            tts?.setSpeechRate(0.88f)
+            tts?.setSpeechRate(1.0f)
         }
     }
 
-    fun speak(text: String) {
+    fun speakSlow(text: String) = speak(text, rate = 0.75f)
+
+    fun speakNormal(text: String) = speak(text, rate = 1.0f)
+
+    fun speak(text: String, rate: Float = 1.0f) {
         if (!isReady) return
+        tts?.setSpeechRate(rate.coerceIn(0.5f, 1.5f))
         tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "hanyucard_${System.currentTimeMillis()}")
     }
 

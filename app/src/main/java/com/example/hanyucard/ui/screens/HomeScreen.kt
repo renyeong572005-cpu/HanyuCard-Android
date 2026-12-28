@@ -51,10 +51,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.hanyucard.model.AppProgressState
+import com.example.hanyucard.model.MascotMood
 import com.example.hanyucard.model.StudySource
 import com.example.hanyucard.model.TopicId
 import com.example.hanyucard.model.VocabWord
 import com.example.hanyucard.model.computeLevel
+import com.example.hanyucard.ui.components.BaoBaoMascot
+import com.example.hanyucard.ui.components.ToneColoredPinyin
 
 @Composable
 fun HomeScreen(
@@ -72,6 +75,9 @@ fun HomeScreen(
     val favoriteCount = allWords.count { it.id in progress.favoriteIds }
     val unlearnedCount = (allWords.size - masteredCount).coerceAtLeast(0)
     val overallProgress = if (allWords.isEmpty()) 0f else masteredCount.toFloat() / allWords.size
+
+    val mascotMood = if (progress.reviewedToday) MascotMood.NEUTRAL else MascotMood.SLEEPY
+    val mascotMessage = com.example.hanyucard.util.FunnyQuotes.homeMessage(mascotMood, progress.streak)
 
     val searchResults = remember(allWords, searchQuery) {
         val q = searchQuery.trim().lowercase()
@@ -104,7 +110,6 @@ fun HomeScreen(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            // Header
             item(span = { GridItemSpan(2) }) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -113,12 +118,12 @@ fun HomeScreen(
                 ) {
                     Column {
                         Text(
-                            text = "HanyuCard",
+                            text = "HanyuCard RPG 🐼🏮",
                             style = MaterialTheme.typography.headlineMedium,
                             color = MaterialTheme.colorScheme.onBackground
                         )
                         Text(
-                            text = "Học tiếng Trung nhẹ nhàng mỗi ngày",
+                            text = "Tích EXP ⚡ thăng cấp cùng Bào Bào!",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -133,51 +138,54 @@ fun HomeScreen(
                 }
             }
 
-            // Personalized Profile Card
+            // Bào Bào Mascot & RPG Profile Card
             item(span = { GridItemSpan(2) }) {
                 Card(
                     shape = RoundedCornerShape(18.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
                 ) {
-                    Column(modifier = Modifier.padding(18.dp)) {
+                    Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        BaoBaoMascot(mood = mascotMood, message = mascotMessage, size = 56.dp)
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
+                            Text(level.name, style = MaterialTheme.typography.titleMedium)
                             Text(
-                                text = "Cấp độ: ${level.name}",
-                                style = MaterialTheme.typography.titleMedium,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                            Text(
-                                text = if (level.nextLevelXp != null) "${progress.xp}/${level.nextLevelXp} XP" else "${progress.xp} XP",
+                                text = if (level.nextLevelXp != null) "${progress.xp}/${level.nextLevelXp} EXP" else "${progress.xp} EXP",
                                 style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.primary
+                                color = MaterialTheme.colorScheme.secondary
                             )
                         }
-                        Spacer(Modifier.height(14.dp))
-                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            StatItem(Icons.Rounded.LocalFireDepartment, "${progress.streak} ngày", "Chuỗi học", MaterialTheme.colorScheme.primary)
-                            StatItem(Icons.Rounded.Star, "${progress.xp}", "Tổng XP", MaterialTheme.colorScheme.secondary)
-                            StatItem(Icons.Rounded.CheckCircle, "$masteredCount/${allWords.size}", "Đã thuộc", MaterialTheme.colorScheme.tertiary)
-                        }
-                        Spacer(Modifier.height(14.dp))
                         LinearProgressIndicator(
-                            progress = { overallProgress },
+                            progress = { level.progress },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(8.dp)
                                 .clip(RoundedCornerShape(4.dp)),
-                            color = MaterialTheme.colorScheme.primary,
+                            color = MaterialTheme.colorScheme.secondary,
+                            trackColor = MaterialTheme.colorScheme.surfaceVariant
+                        )
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            StatItem(Icons.Rounded.LocalFireDepartment, "${progress.streak} ngày", "Chuỗi học", MaterialTheme.colorScheme.primary)
+                            StatItem(Icons.Rounded.Star, "${progress.xp}", "Tổng EXP", MaterialTheme.colorScheme.secondary)
+                            StatItem(Icons.Rounded.CheckCircle, "$masteredCount/${allWords.size}", "Đã thuộc", MaterialTheme.colorScheme.tertiary)
+                        }
+                        LinearProgressIndicator(
+                            progress = { overallProgress },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(5.dp)
+                                .clip(RoundedCornerShape(3.dp)),
+                            color = MaterialTheme.colorScheme.tertiary,
                             trackColor = MaterialTheme.colorScheme.surfaceVariant
                         )
                     }
                 }
             }
 
-            // Search bar
             item(span = { GridItemSpan(2) }) {
                 OutlinedTextField(
                     value = searchQuery,
@@ -190,7 +198,6 @@ fun HomeScreen(
                 )
             }
 
-            // Quick access buttons
             item(span = { GridItemSpan(2) }) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -234,12 +241,11 @@ fun HomeScreen(
                                 text = word.hanzi,
                                 fontSize = 24.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.padding(end = 12.dp)
                             )
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(word.meaningVi, style = MaterialTheme.typography.titleMedium)
-                                Text(word.pinyin, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                                ToneColoredPinyin(word.pinyin, darkTheme = progress.darkMode, fontSize = 13.sp)
                             }
                             IconButton(onClick = { onSpeak(word.hanzi) }) {
                                 Icon(Icons.Rounded.VolumeUp, contentDescription = "Nghe phát âm")
@@ -283,11 +289,7 @@ fun HomeScreen(
                                 color = Color(topic.accentHex)
                             )
                             Spacer(Modifier.height(8.dp))
-                            Text(
-                                text = topic.titleVi,
-                                style = MaterialTheme.typography.titleMedium,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
+                            Text(topic.titleVi, style = MaterialTheme.typography.titleMedium)
                             Spacer(Modifier.height(2.dp))
                             Text(
                                 text = "$done/${words.size} đã thuộc",

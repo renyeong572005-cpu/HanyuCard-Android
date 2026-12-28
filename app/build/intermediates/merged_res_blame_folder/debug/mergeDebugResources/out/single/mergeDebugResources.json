@@ -1,0 +1,38 @@
+[
+    {
+        "merged": "C:\\Users\\Admin\\.gradle\\daemon\\9.6.0\\com.example.hanyucard.app-debug-53:\\mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "C:\\Users\\Admin\\.gradle\\daemon\\9.6.0\\com.example.hanyucard.app-main-55:\\mipmap-anydpi-v26\\ic_launcher.xml"
+    },
+    {
+        "merged": "com.example.hanyucard.app-debug-53:/drawable_topic_shopping.png.flat",
+        "source": "com.example.hanyucard.app-main-55:/drawable/topic_shopping.png"
+    },
+    {
+        "merged": "com.example.hanyucard.app-debug-53:/drawable_topic_greeting.png.flat",
+        "source": "com.example.hanyucard.app-main-55:/drawable/topic_greeting.png"
+    },
+    {
+        "merged": "com.example.hanyucard.app-debug-53:/drawable_topic_numbers.png.flat",
+        "source": "com.example.hanyucard.app-main-55:/drawable/topic_numbers.png"
+    },
+    {
+        "merged": "C:\\Users\\Admin\\.gradle\\daemon\\9.6.0\\com.example.hanyucard.app-debug-53:\\drawable_ic_launcher_foreground.xml.flat",
+        "source": "C:\\Users\\Admin\\.gradle\\daemon\\9.6.0\\com.example.hanyucard.app-main-55:\\drawable\\ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.example.hanyucard.app-debug-53:/drawable_topic_travel.png.flat",
+        "source": "com.example.hanyucard.app-main-55:/drawable/topic_travel.png"
+    },
+    {
+        "merged": "com.example.hanyucard.app-debug-53:/drawable_topic_food.png.flat",
+        "source": "com.example.hanyucard.app-main-55:/drawable/topic_food.png"
+    },
+    {
+        "merged": "C:\\Users\\Admin\\.gradle\\daemon\\9.6.0\\com.example.hanyucard.app-debug-53:\\drawable_ic_launcher_background.xml.flat",
+        "source": "C:\\Users\\Admin\\.gradle\\daemon\\9.6.0\\com.example.hanyucard.app-main-55:\\drawable\\ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.example.hanyucard.app-debug-53:/drawable_topic_family.png.flat",
+        "source": "com.example.hanyucard.app-main-55:/drawable/topic_family.png"
+    }
+]

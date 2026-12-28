@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="obsidian_dark">#161210</color>
+    <color name="rice_paper">#FAF7F2</color>
+    <color name="vermilion_primary">#C44133</color>
+    <color name="warm_gold">#C78A1B</color>
+    <string name="app_name">HanyuCard</string>
+    <style name="Theme.HanyuCard" parent="android:Theme.Material.Light.NoActionBar"/>
+</resources>

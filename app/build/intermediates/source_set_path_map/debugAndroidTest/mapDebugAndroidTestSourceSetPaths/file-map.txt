@@ -1,0 +1,4 @@
+com.example.hanyucard.test.app-androidTest-0 D:\HanyuCard\HanyuCard-AndroidStudio\HanyuCard\app\build\generated\res\resValues\androidTest\debug
+com.example.hanyucard.test.app-mergeDebugAndroidTestResources-1 D:\HanyuCard\HanyuCard-AndroidStudio\HanyuCard\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\merged.dir
+com.example.hanyucard.test.app-mergeDebugAndroidTestResources-2 D:\HanyuCard\HanyuCard-AndroidStudio\HanyuCard\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\stripped.dir
+com.example.hanyucard.test.app-debugAndroidTest-3 D:\HanyuCard\HanyuCard-AndroidStudio\HanyuCard\app\build\intermediates\merged_res\debugAndroidTest\mergeDebugAndroidTestResources

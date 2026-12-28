@@ -14,6 +14,13 @@ enum class TopicId(
     TRAVEL("Du lịch & Giao thông", "出行", "Hỏi đường, phương tiện và khách sạn", 0xFF6E456B)
 }
 
+enum class MascotMood {
+    SLEEPY,
+    NEUTRAL,
+    HAPPY,
+    CHEERING
+}
+
 data class VocabWord(
     val id: String,
     val topicId: TopicId,
@@ -48,8 +55,9 @@ data class LevelInfo(
 
 data class AppProgressState(
     val xp: Int = 0,
-    val streak: Int = 1,
+    val streak: Int = 0,
     val lastStudyDate: String = "",
+    val reviewedToday: Boolean = false,
     val masteredIds: Set<String> = emptySet(),
     val favoriteIds: Set<String> = emptySet(),
     val customWords: List<VocabWord> = emptyList(),
@@ -58,12 +66,9 @@ data class AppProgressState(
 
 fun computeLevel(xp: Int): LevelInfo {
     val tiers = listOf(
-        "Tân binh" to 0,
-        "Nhập môn" to 100,
-        "Sơ cấp" to 250,
-        "Trung cấp" to 500,
-        "Thông thạo" to 900,
-        "Bậc thầy" to 1500
+        "Tân thủ HSK1 🌱" to 0,
+        "Học viên HSK2 ⚔️" to 150,
+        "Cao thủ HSK3 🐉" to 400
     )
     val safeXp = xp.coerceAtLeast(0)
     val idx = tiers.indexOfLast { safeXp >= it.second }.coerceAtLeast(0)
@@ -75,4 +80,10 @@ fun computeLevel(xp: Int): LevelInfo {
         nextLevelXp = next.second,
         progress = ((safeXp - current.second).toFloat() / span).coerceIn(0f, 1f)
     )
+}
+
+fun getComboMultiplier(combo: Int): Int = when {
+    combo >= 5 -> 3
+    combo >= 3 -> 2
+    else -> 1
 }

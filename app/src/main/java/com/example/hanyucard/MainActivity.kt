@@ -83,7 +83,7 @@ class MainActivity : ComponentActivity() {
                                     }
                                 },
                                 icon = { Icon(Icons.Rounded.SportsEsports, contentDescription = null) },
-                                label = { Text("Trò chơi") }
+                                label = { Text("Đấu Trường") }
                             )
                         }
                     }
@@ -102,7 +102,7 @@ class MainActivity : ComponentActivity() {
                                     vm.selectStudySource(source)
                                     navController.navigate("flashcard")
                                 },
-                                onSpeak = ttsManager::speak,
+                                onSpeak = ttsManager::speakNormal,
                                 onToggleFavorite = vm::toggleFavorite,
                                 onOpenAddDialog = { showAddDialog = true }
                             )
@@ -112,7 +112,9 @@ class MainActivity : ComponentActivity() {
                                 source = studySource,
                                 words = vm.wordsFor(studySource),
                                 progress = progress,
-                                onSpeak = ttsManager::speak,
+                                onSpeakSlow = ttsManager::speakSlow,
+                                onSpeakNormal = ttsManager::speakNormal,
+                                onFlipLearn = vm::onFlipLearn,
                                 onMarkMastered = vm::markMastered,
                                 onMarkUnlearned = vm::markUnlearned,
                                 onToggleFavorite = vm::toggleFavorite,
@@ -122,7 +124,8 @@ class MainActivity : ComponentActivity() {
                         composable("games") {
                             GamesScreen(
                                 allWords = vm.allWords,
-                                onSpeak = ttsManager::speak,
+                                darkTheme = progress.darkMode,
+                                onSpeak = ttsManager::speakNormal,
                                 onAwardXp = vm::awardXp
                             )
                         }

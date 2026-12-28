@@ -1,0 +1,17 @@
+R_DEF: Internal format may change without notice
+local
+color obsidian_dark
+color rice_paper
+color vermilion_primary
+color warm_gold
+drawable ic_launcher_background
+drawable ic_launcher_foreground
+drawable topic_family
+drawable topic_food
+drawable topic_greeting
+drawable topic_numbers
+drawable topic_shopping
+drawable topic_travel
+mipmap ic_launcher
+string app_name
+style Theme.HanyuCard
