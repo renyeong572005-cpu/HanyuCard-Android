@@ -71,6 +71,9 @@ app/src/main/
         ├── topic_family.png
         └── topic_travel.png
 ```
+![Thiết lập dự án 2](images/02-cau-truc-thu-muc.png)
+![Thiết lập dự án 2](images/02-cau-truc-thu-muc1.png)
+
 
 ---
 
@@ -82,9 +85,10 @@ app/src/main/
 * Hoàn thiện logic cộng điểm `computeLevel(xp)` và hệ số nhân chuỗi đúng `getComboMultiplier(combo)`.
 
 #### Minh chứng quá trình thiết lập & cấu trúc dự án:
-![Thiết lập dự án 1](images/01-khoi-tao-du-an.png)
-![Thiết lập dự án 2](images/02-cau-truc-thu-muc.png)
 
+
+![Prompt yêu cầu kỹ thuật HanyuCard RPG - Phần 1](images/01a-y-tuong-prompt-phan-1.png)
+![Prompt yêu cầu kỹ thuật HanyuCard RPG - Phần 2](images/01b-y-tuong-prompt-phan-2.png)
 ---
 
 ### Giai đoạn 2: Thiết kế & Tích hợp bộ 6 ảnh minh họa chủ đề Bào Bào
@@ -118,8 +122,8 @@ fun getTopicImage(topicId: TopicId): Int = when (topicId) {
 ```
 
 #### Minh chứng viết code & quản lý tài nguyên trong Android Studio:
-![Code và tài nguyên drawable](images/03-code-android-studio.png)
-
+![Cấu trúc dự án và file TopicImages.kt trong Android Studio](images/04a-android-studio-code.png)
+![6 tài nguyên ảnh topic_*.png và Build thành công trong Android Studio](images/04b-android-studio-build-thanh-cong.png)
 ---
 
 ### Giai đoạn 3: Kiểm thử trên LDPlayer & Nhật ký sửa lỗi (Debug Log)
@@ -147,7 +151,7 @@ Trong quá trình chạy thực tế trên giả lập LDPlayer, dự án đã g
 * **Cách khắc phục:** Nâng cấp chữ ký hàm `getTopicImage(topicId: TopicId)` trong `TopicImages.kt` dùng `when (topicId)` trực tiếp (loại bỏ hoàn toàn rủi ro gõ sai từ khóa tiếng Việt/tiếng Anh), đồng thời đặt `contentDescription = current.topicId.titleVi`.
 
 #### Minh chứng quá trình Build APK thành công:
-![Build APK thành công](images/04-build-apk-thanh-cong.png)
+![Build APK thành công](images/04b-android-studio-build-thanh-cong.png)
 
 ---
 
@@ -162,7 +166,22 @@ Trong quá trình chạy thực tế trên giả lập LDPlayer, dự án đã g
 * Lưu ảnh chụp màn hình hoàn chỉnh và đẩy toàn bộ mã nguồn lên GitHub repository `HanyuCard-Android`.
 
 #### Minh chứng ứng dụng HanyuCard RPG chạy thực tế trên giả lập LDPlayer:
+#### App chạy giả lập như điện thoại
+
 ![Giao diện HanyuCard RPG chạy thực tế](images/05-app-chay-tren-dien-thoai.png)
+ 
+
+
+
+
+
+#### Giao diện app
+
+![Icon ứng dụng HanyuCard trên màn hình LDPlayer](images/05a-ldplayer-icon-app.png)
+![Giao diện Trang chủ lúc mới bắt đầu - Tân thủ HSK1](images/05b-trang-chu-tan-thu-hsk1.png)
+![Giao diện Trang chủ sau khi học xong 42/42 từ - Cao thủ HSK3](images/05c-trang-chu-cao-thu-hsk3.png)
+![Giao diện Đấu Trường Phản Xạ - Trắc nghiệm & Ghép cặp](images/05d-dau-truong-phan-xa.png)
+
 
 ---
 
